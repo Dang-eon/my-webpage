@@ -20,9 +20,11 @@
     --ink: #000;
     --paper: #fff;
     --grey-1: #f4f4f4;
-    --grey-2: #e3e3e3;
-    --grey-3: #8a8a8a;
-    --grey-4: #4a4a4a;
+    --grey-2: #d2d2d2;
+    --line: #9a9a9a;
+    --low: #d6d6d6;
+    --grey-3: #595959;
+    --grey-4: #2b2b2b;
     --yellow: #8ad3bf;
     --radius: 14px;
     --font: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
@@ -31,7 +33,7 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--font); font-size: 15px; line-height: 1.5;
+    font-family: var(--font); font-size: 16px; line-height: 1.5;
     -webkit-tap-highlight-color: transparent;
   }
   button, input, select, textarea { font: inherit; color: inherit; }
@@ -60,7 +62,7 @@
   }
   .sum b { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
   .sum span { font-size: 13px; color: var(--grey-4); font-weight: 500; }
-  .sum.warn.on { background: var(--yellow); }
+  .sum.warn.on { background: var(--low); }
   .sum.warn.on span { color: var(--ink); }
 
   /* 탭 */
@@ -71,7 +73,7 @@
   /* 툴바 */
   .toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
   .search {
-    flex: 1; min-width: 0; border: 2px solid var(--grey-2); border-radius: 999px;
+    flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 999px;
     padding: 10px 16px; background: var(--paper);
   }
   .search:focus { border-color: var(--ink); outline: none; }
@@ -87,10 +89,13 @@
   .btn.danger { background: var(--paper); color: var(--ink); border-style: dashed; }
   .btn:disabled { opacity: .4; cursor: not-allowed; }
 
+  .sug { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .sug[hidden] { display: none; }
+  .sug .chip { padding: 4px 12px; font-size: 14px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex: none; border: 2px solid var(--grey-2); background: var(--paper); border-radius: 999px;
+    flex: none; border: 2px solid var(--line); background: var(--paper); border-radius: 999px;
     padding: 6px 14px; font-weight: 500; font-size: 14px;
   }
   .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; }
@@ -102,7 +107,7 @@
   .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .doll-name { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; margin: 0; word-break: break-all; }
   .memo { margin: 2px 0 0; font-size: 13px; color: var(--grey-3); }
-  .card.done .memo { color: #aaa; }
+  .card.done .memo { color: #d8d8d8; }
   .x {
     border: 0; background: transparent; width: 36px; height: 36px; border-radius: 50%;
     font-size: 22px; line-height: 1; flex: none; color: var(--grey-3);
@@ -112,9 +117,9 @@
 
   .progress { display: flex; align-items: center; gap: 12px; margin: 14px 0 12px; }
   .bar { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-  .bar i { height: 10px; background: var(--grey-2); border-radius: 3px; transition: background .2s; }
+  .bar i { height: 12px; background: #c4c4c4; border-radius: 3px; transition: background .2s; }
   .bar i.on { background: var(--ink); }
-  .card.done .bar i { background: #333; }
+  .card.done .bar i { background: #4a4a4a; }
   .card.done .bar i.on { background: var(--yellow); }
   .pct { font-weight: 900; font-size: 18px; min-width: 52px; text-align: right; letter-spacing: -0.02em; }
   .card.done .pct { color: var(--yellow); }
@@ -122,39 +127,39 @@
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   @media (min-width: 560px) { .steps { grid-template-columns: repeat(6, 1fr); } }
   .step {
-    border: 2px solid var(--grey-2); background: var(--paper); border-radius: 10px;
-    padding: 10px 4px; font-size: 13px; font-weight: 500; color: var(--grey-4);
+    border: 2px solid var(--line); background: var(--paper); border-radius: 10px;
+    padding: 10px 4px; font-size: 14px; font-weight: 500; color: var(--ink);
     display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 58px; justify-content: center;
   }
   .step .box { width: 18px; height: 18px; border: 2px solid var(--grey-3); border-radius: 5px; display: grid; place-items: center; font-size: 12px; font-weight: 900; line-height: 1; }
   .step[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); color: var(--ink); font-weight: 700; }
   .step[aria-pressed="true"] .box { background: var(--ink); border-color: var(--ink); color: var(--yellow); }
-  .card.done .step { background: #111; border-color: #333; color: #ccc; }
+  .card.done .step { background: #111; border-color: #6a6a6a; color: #f0f0f0; }
   .card.done .step[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 
   /* 재고 */
   .item {
-    border: 2px solid var(--grey-2); border-radius: var(--radius); padding: 12px 12px 12px 16px;
+    border: 2px solid var(--line); border-radius: var(--radius); padding: 12px 12px 12px 16px;
     display: flex; align-items: center; gap: 12px; background: var(--paper);
   }
-  .item.low { background: var(--yellow); border-color: var(--ink); }
+  .item.low { background: var(--low); border-color: var(--ink); }
   .item-main { flex: 1; min-width: 0; }
   .item-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .item-name { font-weight: 700; font-size: 16px; word-break: break-all; }
   .tag { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1.5px solid var(--ink); }
-  .tag.low { background: var(--ink); color: var(--yellow); }
-  .item-meta { font-size: 13px; color: var(--grey-3); margin-top: 2px; }
+  .tag.low { background: var(--ink); color: var(--paper); }
+  .item-meta { font-size: 14px; color: var(--grey-3); margin-top: 2px; }
   .item.low .item-meta { color: var(--grey-4); }
-  .edit-link { border: 0; background: none; padding: 0; font-size: 13px; text-decoration: underline; color: var(--grey-4); margin-top: 2px; }
+  .edit-link { border: 0; background: none; padding: 4px 0; font-size: 14px; text-decoration: underline; color: var(--grey-4); margin-top: 2px; }
   .counter { display: flex; align-items: center; gap: 4px; flex: none; }
   .round {
     width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink);
     background: var(--paper); font-size: 24px; font-weight: 500; line-height: 1; display: grid; place-items: center; padding: 0;
   }
-  .round:active { background: var(--ink); color: var(--yellow); }
+  .round:active { background: var(--ink); color: var(--paper); }
   .item.low .round { background: var(--paper); }
   .qty { min-width: 58px; text-align: center; font-weight: 900; font-size: 22px; letter-spacing: -0.03em; line-height: 1.1; }
-  .qty small { display: block; font-size: 11px; font-weight: 500; color: var(--grey-3); letter-spacing: 0; }
+  .qty small { display: block; font-size: 12px; font-weight: 500; color: var(--grey-3); letter-spacing: 0; }
   .item.low .qty small { color: var(--grey-4); }
 
   .empty { text-align: center; padding: 44px 16px; border: 2px dashed var(--grey-2); border-radius: var(--radius); color: var(--grey-3); }
@@ -170,13 +175,13 @@
   .dlg { padding: 22px 20px 20px; }
   .dlg h2 { margin: 0 0 16px; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
   .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
   .field input, .field select, .field textarea {
-    width: 100%; border: 2px solid var(--grey-2); border-radius: 10px; padding: 10px 12px; background: var(--paper);
+    width: 100%; border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--paper);
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
   .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  .hint { font-size: 12px; color: var(--grey-3); margin-top: 4px; }
+  .hint { font-size: 13px; color: var(--grey-3); margin-top: 4px; }
   .actions { display: flex; gap: 8px; margin-top: 18px; }
   .actions .grow { flex: 1; }
   .formerr { color: var(--ink); background: var(--yellow); font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
@@ -189,8 +194,8 @@
     animation: pop .2s ease-out;
   }
   .toast.ok::before { content: '✓'; color: var(--yellow); margin-right: 8px; }
-  .toast.err { background: var(--yellow); color: var(--ink); }
-  .toast.err::before { content: '!'; background: var(--ink); color: var(--yellow); border-radius: 50%; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; font-size: 12px; }
+  .toast.err { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 2px var(--yellow); }
+  .toast.err::before { content: '!'; background: var(--ink); color: var(--paper); border-radius: 50%; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; font-size: 12px; }
   @keyframes pop { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
 
   @media (prefers-reduced-motion: reduce) {
@@ -259,6 +264,7 @@
     <div class="field">
       <label for="iName" id="iNameLabel">이름</label>
       <input id="iName" maxlength="40" autocomplete="off">
+      <div class="sug" id="iSug" aria-label="선택 목록"></div>
     </div>
     <div class="field">
       <label for="iDetail" id="iDetailLabel">상세</label>
@@ -267,18 +273,18 @@
     <div class="row">
       <div class="field">
         <label for="iQty" id="iQtyLabel">수량</label>
-        <input id="iQty" type="number" inputmode="decimal" min="0" step="any" value="0">
+        <input id="iQty" type="number" inputmode="decimal" min="0" step="any" value="1">
       </div>
       <div class="field">
         <label for="iMin">부족 기준</label>
-        <input id="iMin" type="number" inputmode="decimal" min="0" step="any" value="1">
+        <input id="iMin" type="number" inputmode="decimal" min="0" step="any" value="0">
       </div>
       <div class="field">
         <label for="iUnit">단위</label>
         <input id="iUnit" maxlength="8" placeholder="개">
       </div>
     </div>
-    <div class="hint">수량이 부족 기준 이하가 되면 노란색으로 표시돼요.</div>
+    <div class="hint">수량이 부족 기준 이하가 되면 회색으로 표시돼요.</div>
     <div class="actions">
       <button type="button" class="btn danger" id="iDelete" hidden>삭제</button>
       <span class="grow"></span>
@@ -328,7 +334,7 @@
                 categories: ['원단','자수실','기타'], tab: 'proj', cat: '전체', q: '', loaded: false };
 
   var CAT_LABELS = {
-    '원단':     { name: '종류', detail: '색상', qty: '잔량', unit: 'yd', nameHint: '예: 코튼, 벨보아, 쿠션 원단', detailHint: '예: 크림 화이트', step: 0.5 },
+    '원단':     { name: '종류', detail: '색상', qty: '잔량', unit: '개', nameHint: '예: 코튼, 벨보아, 쿠션 원단', detailHint: '예: 크림 화이트', step: 1 },
     '자수실':   { name: '색상번호', detail: '색상 이름', qty: '수량', unit: '개', nameHint: '예: DMC 310', detailHint: '예: 블랙', step: 1 },
     '기타':     { name: '이름', detail: '설명', qty: '수량', unit: '개', nameHint: '예: 인조 솜, 리본', detailHint: '예: 500g 한 봉지', step: 1 }
   };
@@ -361,7 +367,7 @@
   /* ---------- 서버(Apps Script) 통신 ---------- */
   // ★ 여기에 배포한 웹 앱 주소(/exec)를 넣어 두면, 링크로 들어온 사람은 주소 입력 없이 바로 쓸 수 있어요.
   //   접근 키(APP_KEY)까지 넣으면 키 입력도 생략되지만, 이 파일을 보는 누구나 키를 알 수 있게 돼요.
-  var APP_DEFAULT = { url: 'https://script.google.com/macros/s/AKfycbz5eAl4iXlFK3tppkEBBmNLTa0bH-ngawbY2iXSoKOGpgHvci-5KJs_AzrAMzQD5rgR/exec', key: '1234' };
+  var APP_DEFAULT = { url: '', key: '' };
 
   function getCfg() {
     var s = {};
@@ -592,13 +598,40 @@
     $('sumLow').textContent = low; $('sumWarnBox').classList.toggle('on', low > 0);
   }
 
+  /* 종류(이름) 선택 목록: 기본 항목 + 한 번이라도 입력한 내용 + 현재 재고 */
+  var PRESET_NAMES = { '원단': ['鑫鸿布业 1mm 大', '鑫鸿布业 1mm 小'] };
+  function loadNameHistory() {
+    try { return JSON.parse(localStorage.getItem('doll_names') || '{}'); } catch (e) { return {}; }
+  }
+  function rememberName(cat, name) {
+    var m = loadNameHistory(), a = m[cat] || [];
+    if (a.indexOf(name) < 0) { a.push(name); m[cat] = a; try { localStorage.setItem('doll_names', JSON.stringify(m)); } catch (e) {} }
+  }
+  function nameSuggestions(cat) {
+    var out = [];
+    function add(n) { if (n && out.indexOf(n) < 0) out.push(n); }
+    (PRESET_NAMES[cat] || []).forEach(add);
+    (loadNameHistory()[cat] || []).forEach(add);
+    state.stock.forEach(function (s) { if (s.category === cat) add(s.name); });
+    return out;
+  }
+  function renderSuggestions() {
+    var host = $('iSug'), cur = $('iName').value.trim(), list = nameSuggestions($('iCat').value);
+    host.hidden = !list.length;
+    host.replaceChildren.apply(host, list.map(function (n) {
+      return h('button', { type: 'button', class: 'chip', 'aria-pressed': n === cur, text: n,
+        onclick: function () { $('iName').value = n; renderSuggestions(); } });
+    }));
+  }
+
   var editing = null;
   function applyCatLabels(cat, isNew) {
     var L = CAT_LABELS[cat] || CAT_LABELS['기타'];
     $('iNameLabel').textContent = L.name; $('iName').placeholder = L.nameHint;
     $('iDetailLabel').textContent = L.detail; $('iDetail').placeholder = L.detailHint;
     $('iQtyLabel').textContent = L.qty;
-    if (isNew) { $('iUnit').value = L.unit; $('iMin').value = cat === '원단' ? 1 : 2; }
+    renderSuggestions();
+    if (isNew) { $('iUnit').value = L.unit; $('iMin').value = 0; }
   }
   function openItemDlg(it) {
     editing = it;
@@ -614,8 +647,9 @@
     } else {
       sel.value = state.cat !== '전체' ? state.cat : state.categories[0];
       applyCatLabels(sel.value, true);
-      $('iName').value = ''; $('iDetail').value = ''; $('iQty').value = 0;
+      $('iName').value = ''; $('iDetail').value = ''; $('iQty').value = 1;
     }
+    renderSuggestions();
     $('itemDlg').showModal();
     setTimeout(function () { $('iName').focus(); }, 30);
   }
@@ -633,6 +667,7 @@
     var btn = $('iSave'); btn.disabled = true; btn.textContent = '저장 중…';
     var wasNew = !editing;
     run(function (r) { r.saveItem(data); }).then(function (saved) {
+      rememberName(saved.category, saved.name);
       if (wasNew) state.stock.push(saved);
       else Object.assign(editing, saved);
       $('itemDlg').close(); render(); toast(wasNew ? '재고를 추가했어요' : '수정 내용을 저장했어요');
@@ -672,6 +707,7 @@
   $('pCancel').onclick = function () { $('projDlg').close(); };
   $('itemForm').addEventListener('submit', submitItem);
   $('iCancel').onclick = function () { $('itemDlg').close(); };
+  $('iName').addEventListener('input', renderSuggestions);
   $('iCat').onchange = function (e) { applyCatLabels(e.target.value, !editing); };
   $('iDelete').onclick = function () {
     var it = editing;

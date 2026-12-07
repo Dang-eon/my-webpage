@@ -1,6 +1,6 @@
 // 인형 공방 노트 서비스 워커: 앱 화면(정적 파일)만 캐시합니다.
 // 시트 데이터 요청(script.google.com)은 항상 네트워크로 보냅니다.
-const CACHE = 'doll-shell-v1';
+const CACHE = 'doll-shell-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
